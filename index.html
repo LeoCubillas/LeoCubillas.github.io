@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leonardo Cubillas Massana | Implementación E-Commerce, Email Marketing y GA4</title>
+  <meta name="description" content="Portafolio técnico de Leonardo Cubillas Massana: automatización en Omnisend y WooCommerce, auditoría CRO y analítica en Google Analytics 4.">
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --text: #141414;
+      --muted: #575757;
+      --border: #e2e2df;
+      --accent: #111111;
+      --tag-bg: #efefec;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Hero */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 48px;
+    }
+
+    .badge-role {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 20px;
+      border-radius: 6px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 720px;
+      font-size: 0.96rem;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 10px;
+    }
+
+    .card li { margin-bottom: 6px; }
+
+    /* Case Studies */
+    .case-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .case-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--tag-bg);
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    .case-block h3 {
+      font-size: 1.28rem;
+      margin-bottom: 6px;
+    }
+
+    .case-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .findings-list {
+      padding-left: 18px;
+      margin-bottom: 20px;
+    }
+
+    .findings-list li {
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    /* Media Gallery inside Cases */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .media-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      object-position: top;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+      display: block;
+    }
+
+    .media-caption {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .media-caption strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    /* Stack Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: #d4d4d4;
+      max-width: 560px;
+      margin: 0 auto 24px;
+      font-size: 0.96rem;
+    }
+
+    .contact-box .btn-group { justify-content: center; }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid #ffffff;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #555555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-content {
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      position: relative;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: #ffffff;
+      color: #111111;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="badge-role">Portafolio Técnico E-Commerce · Trabajo Remoto</span>
+      <h1>Leonardo Cubillas Massana</h1>
+      <p class="hero-sub">
+        Especialista técnico en implementación de <strong>Email Marketing (Omnisend / Brevo)</strong>,
+        <strong>auditoría CRO en WooCommerce / Shopify</strong> y <strong>analítica en Google Analytics 4</strong>.
+        Ayudo a tiendas online y agencias digitales en Latinoamérica a corregir fugas técnicas de conversión y automatizar ventas por correo.
+      </p>
+      <div class="btn-group">
+        <a href="#casos" class="btn btn-primary">Ver casos y pruebas reales</a>
+        <a href="#contacto" class="btn btn-secondary">Contactar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="servicios">
+      <h2 class="section-title">Qué resuelvo en una tienda o agencia</h2>
+      <p class="section-desc">
+        Enfoque 100% operativo, lógico y medible: desde detectar por qué un embudo pierde dinero hasta dejar montados los flujos y reportes funcionando.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Automatización y Email Marketing</h3>
+          <p>Montaje completo y lógico en Omnisend o Brevo conectado a tienda:</p>
+          <ul>
+            <li>Flujos de Bienvenida, Carrito/Checkout Abandonado y Post-Compra con bifurcación por SKU.</li>
+            <li>Segmentación por comportamiento (compradores vs. no compradores) y cupones dinámicos.</li>
+            <li>Etiquetado UTM y campañas limpias adaptadas a móvil.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Auditoría CRO y WooCommerce</h3>
+          <p>Inspección técnica y funcional del recorrido de compra:</p>
+          <ul>
+            <li>Detección de botones rotos, fugas en fichas de producto, errores de moneda y fricciones en checkout.</li>
+            <li>Configuración de catálogo, cupones, reseñas y métodos de pago en WooCommerce.</li>
+            <li>Evaluación objetiva de competidores y propuesta de valor.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Analítica E-Commerce (GA4)</h3>
+          <p>Traducción de métricas en decisiones de negocio claras:</p>
+          <ul>
+            <li>Auditoría de atribución (<code>Unassigned</code>, <code>Direct</code>, <code>(not set)</code> y UTMs).</li>
+            <li>Análisis de rendimiento por canal, página de destino, SKU y dispositivos (Mobile vs. Desktop).</li>
+            <li>Reportes ejecutivos semanales/mensuales en Google Sheets.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="casos">
+      <h2 class="section-title">Casos Prácticos y Laboratorio Técnico</h2>
+      <p class="section-desc">
+        Transparencia total: los siguientes proyectos corresponden a una auditoría independiente real, un laboratorio técnico completo montado en entorno WordPress/WooCommerce y un análisis oficial sobre datos reales de GA4. Haz clic en cualquier imagen o GIF para ampliarlo.
+      </p>
+
+      <!-- CASO 1 -->
+      <article class="case-block">
+        <div class="case-header">
+          <div>
+            <span class="case-tag">Caso 01 · Auditoría Independiente CRO y Estrategia</span>
+            <h3>Diagnóstico Técnico y Plan de 90 Días — Sajú Internacional (sajucompany.com)</h3>
+          </div>
+          <a href="assets/saju-plan-marketing.pdf" target="_blank" rel="noopener" class="btn btn-primary">Ver PDF completo</a>
+        </div>
+        <p class="case-meta">
+          <strong>Enfoque:</strong> Inspección de código HTML/Shopify, Mystery Shopper en checkout, análisis competitivo y modelado de presupuesto por margen.
+        </p>
+        <ul class="findings-list">
+          <li><strong>Fuga crítica en fichas formuladas (Rx):</strong> La tienda internacional mostraba instrucciones copiadas de Colombia pidiendo pulsar un botón inexistente (<em>"Seleccionar lentes y comprar"</em>) pese a vender solo monturas con lentes demo.</li>
+          <li><strong>Discrepancias técnicas y de SEO:</strong> Envío gratis programado en 120 USD dentro del carrito frente a 149 USD anunciados visualmente, más meta descripción SEO aún en pesos colombianos ($150.000).</li>
+          <li><strong>Prueba social y captura pasiva:</strong> Lanzamientos de Eco-Acetato (150 USD) con 0–1 reseñas visibles frente a +8,900 reseñas globales en Judge.me; Omnisend y Meta CAPI activos pero sin pop-up ni recuperación temprana.</li>
+          <li><strong>Plan accionable a 90 días:</strong> Hoja de ruta en 3 fases para elevar leads (0.5% a 3.5%), conversión (+20% relativo) y recompra (10%), con presupuesto piloto realista de 2,000 USD/mes.</li>
+        </ul>
+      </article>
+
+      <!-- CASO 2 -->
+      <article class="case-block">
+        <div class="case-header">
+          <div>
+            <span class="case-tag">Caso 02 · Laboratorio Técnico en Vivo (WooCommerce + Omnisend)</span>
+            <h3>Sistema Completo de Retención y Campañas — Norte Óptica (Marca Demo)</h3>
+          </div>
+        </div>
+        <p class="case-meta">
+          <strong>Entorno montado:</strong> WordPress + WooCommerce (con catálogo real y cupones dinámicos) conectado a Omnisend con pruebas reales en bandeja de Gmail.
+        </p>
+        <ul class="findings-list">
+          <li><strong>Flujo de Bienvenida (2 correos):</strong> Captura desde Landing Page con etiquetado automático, envío inmediato con código de descuento real generado en WooCommerce y segundo correo resolviendo objeciones.</li>
+          <li><strong>Flujo de Checkout Abandonado (3 pasos — 1h / 24h / 48h):</strong> Recuperación con bloque dinámico de artículos abandonados, aclaración preventiva de envíos/garantía y cierre con incentivo controlado.</li>
+          <li><strong>Flujo Post-Compra con Split Condicional (+24h / +14 días):</strong> Correo de tranquilidad logística sin venta a las 24h, seguido de bifurcación automática según el producto comprado (<em>Gafas</em> vs. <em>Sujetagafas</em>) con guía de cuidado específica y red de seguridad por demora.</li>
+          <li><strong>Campaña Segmentada de Fin de Año:</strong> Envío filtrado únicamente al segmento <em>No Compradores</em> (<code>Placed order is 0</code>), etiqueta UTM limpia (<code>2026_12_FinDeAno_NoCompradores</code>), código único sincronizado y un solo CTA principal.</li>
+        </ul>
+
+        <div class="media-grid">
+          <div class="media-card">
+            <img src="assets/flujo-bienvenida.gif" alt="GIF del flujo automatizado de bienvenida en Omnisend" loading="lazy" onclick="openModal(this)">
+            <div class="media-caption">
+              <strong>Flujo de Bienvenida (GIF)</strong>
+              Disparador por suscripción, delay y 2 correos con cupón dinámico.
+            </div>
+          </div>
+          <div class="media-card">
+            <img src="assets/flujo-checkout-abandonado.gif" alt="GIF del flujo de checkout abandonado de 3 correos en Omnisend" loading="lazy" onclick="openModal(this)">
+            <div class="media-caption">
+              <strong>Checkout Abandonado (GIF)</strong>
+              Secuencia de 3 pasos (1h / 24h / 48h) con condición de salida por compra.
+            </div>
+          </div>
+          <div class="media-card">
+            <img src="assets/flujo-postcompra.gif" alt="GIF del flujo post-compra con split condicional por SKU" loading="lazy" onclick="openModal(this)">
+            <div class="media-caption">
+              <strong>Post-Compra con Split (GIF)</strong>
+              Bifurcación condicional según el artículo adquirido en WooCommerce.
+            </div>
+          </div>
+          <div class="media-card">
+            <img src="assets/campana-norte-optica.png" alt="Captura completa de campaña de email en Norte Óptica" loading="lazy" onclick="openModal(this)">
+            <div class="media-caption">
+              <strong>Campaña Segmentada (Email)</strong>
+              Render real con catálogo en USD, código único automático y CTA único.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 3 -->
+      <article class="case-block">
+        <div class="case-header">
+          <div>
+            <span class="case-tag">Caso 03 · Analítica E-Commerce (Google Analytics 4)</span>
+            <h3>Auditoría de Datos y Embudo — Google Merchandise Store (Demo Oficial GA4)</h3>
+          </div>
+          <a href="assets/reporte-ga4.pdf" target="_blank" rel="noopener" class="btn btn-secondary">Descargar PDF GA4</a>
+        </div>
+        <p class="case-meta">
+          <strong>Enfoque:</strong> Lectura real de los últimos 28 días en la cuenta demo web de Google, detectando fugas de atribución, rendimiento por SKU y fricción móvil.
+        </p>
+        <ul class="findings-list">
+          <li><strong>Rentabilidad por canal y fuga UTM:</strong> <em>Organic Search</em> lideró ingresos ($161,170 USD / 36,391 sesiones), <em>Email</em> logró el mayor retorno por visita ($6.84/sesión), mientras <em>Unassigned</em> acumuló $127,948 USD sin atribución clara y <em>Paid Search</em> rindió bajo ($1.46/sesión).</li>
+          <li><strong>Fallo técnico en medición:</strong> Se detectaron 59,203 sesiones aterrizando en <code>(not set)</code> y $135,069 USD en ventas sin nombre de SKU (<code>items</code> mal registrado en el evento <code>purchase</code>).</li>
+          <li><strong>Brecha Mobile vs. Desktop:</strong> <em>Mobile</em> concentró el 58.9% de usuarios (63,333) pero generó solo el 3.6% de ingresos ($0.32/usuario), frente a <em>Desktop</em> con el 96.2% de las ventas ($534,724 USD / $12.33/usuario).</li>
+        </ul>
+
+        <div class="media-grid">
+          <div class="media-card" style="max-width: 680px;">
+            <img src="assets/reporte-ga4.png" alt="Tabla ejecutiva de auditoría analítica en GA4" loading="lazy" style="height: auto; max-height: 360px; object-fit: contain; background: #fff;" onclick="openModal(this)">
+            <div class="media-caption">
+              <strong>Reporte Ejecutivo en Google Sheets</strong>
+              Síntesis de hallazgos reales, diagnóstico técnico y acciones recomendadas.
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="stack">
+      <h2 class="section-title">Stack Técnico y Formación</h2>
+      <p class="section-desc">
+        Herramientas operadas en entorno práctico y metodología de trabajo apoyada en IA con control de calidad humano.
+      </p>
+      <div class="pills">
+        <span class="pill">Omnisend</span>
+        <span class="pill">Brevo</span>
+        <span class="pill">WordPress &amp; WooCommerce</span>
+        <span class="pill">Google Analytics 4 (GA4)</span>
+        <span class="pill">Google Sheets</span>
+        <span class="pill">HTML5 / CSS3 &amp; Auditoría Código</span>
+        <span class="pill">GitHub Pages</span>
+        <span class="pill">Prompting Estructurado (T-C-R-E-I)</span>
+        <!-- Cuando apruebes el examen final de Google Actívate, borra las marcas de comentario de la línea de abajo: -->
+        <!-- <span class="pill">Certificado Google Actívate: Marketing Digital (40h)</span> -->
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="contact-box">
+        <h2>¿Necesitas manos técnicas confiables para tu tienda o agencia?</h2>
+        <p>
+          Disponible para proyectos puntuales (auditoría CRO + montaje de flujos) o colaboración remota continua con agencias de habla hispana.
+        </p>
+        <div class="btn-group">
+          <a href="mailto:cubillasleonardo7@gmail.com?subject=Consulta%20desde%20tu%20Portafolio" class="btn btn-light">Enviar Email</a>
+          <a href="https://wa.me/5359374505?text=Hola%20Leonardo%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener" class="btn btn-outline-light">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Leonardo Cubillas Massana · Portafolio Técnico E-Commerce</p>
+    </div>
+  </footer>
+
+  <!-- Visor ampliado para capturas y GIFs -->
+  <div id="imgModal" class="modal" onclick="closeModal()">
+    <button class="modal-close" onclick="closeModal()">Cerrar ✕</button>
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <img id="modalImg" src="" alt="Vista ampliada">
+    </div>
+  </div>
+
+  <script>
+    function openModal(img) {
+      document.getElementById('modalImg').src = img.src;
+      document.getElementById('modalImg').alt = img.alt;
+      document.getElementById('imgModal').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('imgModal').classList.remove('open');
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+</body>
+</html>
