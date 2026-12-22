@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leonardo Cubillas Massana | Email Marketing, Automatización E-Commerce y GA4</title>
+  <meta name="description" content="Portafolio técnico de Leonardo Cubillas Massana: arquitectura de flujos en Klaviyo y Omnisend, auditoría CRO y analítica en Google Analytics 4.">
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --text: #141414;
+      --muted: #575757;
+      --border: #e2e2df;
+      --accent: #111111;
+      --tag-bg: #efefec;
+      --node-trigger-bg: #e8f5e9;
+      --node-trigger-border: #81c784;
+      --node-filter-bg: #fff8e1;
+      --node-filter-border: #ffd54f;
+      --node-split-bg: #e3f2fd;
+      --node-split-border: #64b5f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 48px;
+    }
+
+    .badge-role {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 26px;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 6px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #ffffff; border: 1px solid var(--accent); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    section { padding: 48px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    .section-title { font-size: 1.45rem; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .section-desc { color: var(--muted); margin-bottom: 28px; max-width: 760px; font-size: 0.96rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p, .card li { font-size: 0.93rem; color: var(--muted); }
+    .card ul { padding-left: 18px; margin-top: 10px; }
+    .card li { margin-bottom: 6px; }
+
+    .case-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .case-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--tag-bg);
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .case-block h3 { font-size: 1.28rem; margin-bottom: 6px; }
+    .case-meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .findings-list { padding-left: 18px; margin-bottom: 18px; }
+    .findings-list li { font-size: 0.94rem; margin-bottom: 8px; color: var(--text); }
+
+    .sub-heading {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+
+    /* Tone Selector (Top 3 Buttons) */
+    .tone-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tone-btn {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .tone-btn:hover { border-color: #999; background: #ffffff; }
+    .tone-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .tone-btn strong { display: block; font-size: 0.92rem; }
+    .tone-btn span { font-size: 0.79rem; opacity: 0.82; display: block; margin-top: 2px; }
+
+    /* 3 Flow Selector Columns */
+    .flow-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .flow-card-btn {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .flow-card-btn:hover { border-color: #888; background: #ffffff; }
+    .flow-card-btn.active { border-color: var(--accent); background: #ffffff; box-shadow: 0 0 0 2px var(--accent); }
+
+    .flow-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .flow-card-btn h4 { font-size: 1.05rem; margin: 2px 0 4px; color: var(--text); }
+    .flow-card-btn p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .flow-toggle-label { font-size: 0.82rem; font-weight: 700; color: var(--text); margin-top: 4px; }
+
+    /* Interactive Workspace Panel (Expands Below) */
+    .workspace-panel {
+      display: none;
+      margin-top: 18px;
+      background: #f4f4f1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .workspace-panel.open { display: block; }
+
+    .workspace-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #dcdcd8;
+    }
+
+    .workspace-title-area h4 { font-size: 1.12rem; margin-bottom: 2px; }
+    .workspace-title-area p { font-size: 0.84rem; color: var(--muted); }
+
+    .device-switch {
+      display: inline-flex;
+      background: #e5e5e0;
+      padding: 3px;
+      border-radius: 6px;
+      gap: 4px;
+    }
+
+    .device-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: inherit;
+    }
+
+    .device-btn.active { background: #ffffff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .workspace-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Visual Flow Tree */
+    .flow-tree {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flow-tree-head {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      width: 100%;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .node {
+      width: 100%;
+      background: #fafafa;
+      border: 1px solid #d5d5d0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .node strong { display: block; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+    .node-trigger { background: var(--node-trigger-bg); border-color: var(--node-trigger-border); }
+    .node-filter { background: var(--node-filter-bg); border-color: var(--node-filter-border); }
+    .node-split { background: var(--node-split-bg); border-color: var(--node-split-border); }
+
+    .node-delay {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin: 4px 0;
+    }
+
+    .arrow { font-size: 0.82rem; color: #888; margin: 3px 0; line-height: 1; }
+
+    .split-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .branch-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+
+    .tech-rule-box {
+      margin-top: 12px;
+      width: 100%;
+      text-align: left;
+      background: #f7f7f5;
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Email Tabs & Mockup Viewer */
+    .email-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .email-tab-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: inherit;
+    }
+
+    .email-tab-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .email-stage {
+      display: flex;
+      justify-content: center;
+      background: #e9e9e5;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #d8d8d2;
+    }
+
+    .email-mockup {
+      width: 100%;
+      max-width: 600px;
+      background: #ffffff;
+      border: 1px solid #d4d4cf;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: max-width 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    .email-mockup.mobile-view {
+      max-width: 340px;
+    }
+
+    .email-meta {
+      background: #fafafa;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .email-meta div { margin-bottom: 3px; }
+    .email-meta strong { color: var(--text); }
+
+    .email-brand-bar {
+      background: #141414;
+      color: #ffffff;
+      text-align: center;
+      padding: 13px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .email-body { padding: 22px 20px; color: #222222; }
+    .email-body p { margin-bottom: 12px; font-size: 0.92rem; line-height: 1.55; }
+    .email-bullets { padding-left: 20px; margin: 10px 0 14px; font-size: 0.9rem; }
+    .email-bullets li { margin-bottom: 6px; }
+
+    .dynamic-product-box {
+      border: 1px solid var(--border);
+      background: #fafafa;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dynamic-product-box span.dp-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: block;
+    }
+
+    .dynamic-product-box strong { font-size: 0.92rem; color: var(--text); }
+    .dynamic-product-box .dp-price { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+
+    .email-cta-wrap { text-align: center; margin: 18px 0 10px; }
+    .email-cta-btn {
+      display: inline-block;
+      background: #111111;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 12px 22px;
+      border-radius: 4px;
+    }
+
+    .email-ps {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .email-footer {
+      background: #141414;
+      color: #bbbbbb;
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 0.74rem;
+    }
+
+    .email-footer u { color: #ffffff; }
+
+    /* Media Grid */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .media-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: top;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+      display: block;
+    }
+
+    .media-caption { padding: 10px 12px; font-size: 0.84rem; color: var(--muted); }
+    .media-caption strong { display: block; color: var(--text); margin-bottom: 2px; }
+
+    /* Stack Pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+    }
+    a.pill:hover { border-color: #111111; }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .contact-box h2 { font-size: 1.55rem; margin-bottom: 10px; }
+    .contact-box p { color: #d4d4d4; max-width: 580px; margin: 0 auto 24px; font-size: 0.96rem; }
+    .contact-box .btn-group { justify-content: center; }
+    .btn-light { background: #ffffff; color: var(--accent); border: 1px solid #ffffff; }
+    .btn-outline-light { background: transparent; color: #ffffff; border: 1px solid #555555; }
+
+    footer { text-align: center; padding: 28px 0 40px; color: var(--muted); font-size: 0.84rem; }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-content { max-width: 95vw; max-height: 90vh; overflow: auto; background: #ffffff; border-radius: 6px; padding: 8px; }
+    .modal-content img { max-width: 100%; height: auto; display: block; }
+    .modal-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: #ffffff;
+      color: #111111;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="badge-role">Especialista en Retención, Automatización y Analítica · Remoto</span>
+      <h1>Leonardo Cubillas Massana</h1>
+      <p class="hero-sub">
+        Implementación técnica de <strong>Email Marketing (Klaviyo / Omnisend / Brevo)</strong>,
+        <strong>auditoría de conversión (CRO)</strong> y <strong>analítica en Google Analytics 4</strong>.
+        Ayudo a negocios digitales, tiendas online y agencias en Latinoamérica a corregir fugas técnicas de embudo y automatizar ventas medibles por correo electrónico.
+      </p>
+      <div class="btn-group">
+        <a href="#casos" class="btn btn-primary">Ver arquitectura y casos</a>
+        <a href="#contacto" class="btn btn-secondary">Contactar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="servicios">
+      <h2 class="section-title">Qué resuelvo en un negocio digital o agencia</h2>
+      <p class="section-desc">
+        Enfoque técnico y orientado a datos: diseño la lógica del embudo, configuro las reglas de envío y mido el retorno real sin depender de suposiciones.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Arquitectura de Flujos y Email</h3>
+          <p>Sistemas automatizados en Klaviyo, Omnisend o Brevo:</p>
+          <ul>
+            <li>Flujos de Bienvenida, Checkout Abandonado y Post-Compra con bifurcaciones condicionales por SKU.</li>
+            <li>Segmentación por comportamiento y entregabilidad DNS (SPF/DKIM/DMARC).</li>
+            <li>Adaptación estratégica de tono e incentivo según el modelo del negocio.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Auditoría Técnica CRO y Embudos</h3>
+          <p>Inspección funcional de extremo a extremo (WooCommerce / Shopify):</p>
+          <ul>
+            <li>Detección de botones rotos, fugas en fichas, inconsistencias de precios/envío y fricciones en checkout.</li>
+            <li>Conexión de catálogo, cupones automáticos y pruebas reales de compra.</li>
+            <li>Análisis competitivo objetivo y propuesta de valor.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Analítica Web y Reportes (GA4)</h3>
+          <p>Lectura clara de datos para tomar decisiones rentables:</p>
+          <ul>
+            <li>Detección de errores de medición (<code>Unassigned</code>, <code>(not set)</code> y fugas de UTM).</li>
+            <li>Evaluación de canales, páginas de destino y rendimiento Mobile vs. Desktop.</li>
+            <li>Reportes ejecutivos accionables en Google Sheets.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="casos">
+      <h2 class="section-title">Casos Prácticos y Arquitectura de Flujos</h2>
+      <p class="section-desc">
+        Transparencia total: auditoría independiente sobre una marca real, simulador interactivo de flujos y tonos por industria, prueba real de envío en entorno WooCommerce + Omnisend y análisis sobre datos oficiales de GA4.
+      </p>
+
+      <!-- CASO 1 -->
+      <article class="case-block">
+        <div class="case-header">
+          <div>
+            <span class="case-tag">Caso 01 · Auditoría Independiente CRO y Plan a 90 Días</span>
+            <h3>Diagnóstico Técnico y Estrategia Internacional — Sajú (sajucompany.com)</h3>
+          </div>
+          <a href="assets/saju-plan-marketing.pdf" target="_blank" rel="noopener" class="btn btn-primary">Ver PDF completo ↗</a>
+        </div>
+        <p class="case-meta">
+          <strong>Metodología:</strong> Inspección de código HTML/Shopify, Mystery Shopper en checkout, auditoría DNS/SEO y modelado de presupuesto por margen bruto.
+        </p>
+        <ul class="findings-list">
+          <li><strong>Fuga en fichas formuladas (Rx):</strong> La tienda internacional pedía pulsar un botón inexistente (<em>"Seleccionar lentes y comprar"</em>) heredado de Colombia pese a vender solo monturas con lentes demo.</li>
+          <li><strong>Inconsistencias técnicas y SEO:</strong> Envío gratis programado en 120 USD en el carrito frente a 149 USD anunciados visualmente, más meta descripción SEO aún en pesos colombianos ($150.000).</li>
+          <li><strong>Prueba social y captura pasiva:</strong> Lanzamientos clave con 0–1 reseñas visibles frente a +8,900 reseñas globales en Judge.me; Omnisend y Meta CAPI instalados sin pop-up ni recuperación temprana.</li>
+          <li><strong>Hoja de ruta a 90 días:</strong> Plan en 3 fases para llevar captura de leads al 3.5%, conversión +20% relativo y recompra al 10%, con presupuesto piloto de 2,000 USD/mes.</li>
+        </ul>
+      </article>
+
+      <!-- CASO 2 -->
+      <article class="case-block">
+        <div class="case-header">
+          <div>
+            <span class="case-tag">Caso 02 · Simulador Interactivo de Flujos (Klaviyo / Omnisend) y Prueba en Vivo</span>
+            <h3>Arquitectura de Retención Multi-Nicho y Ejecución en Tienda</h3>
+          </div>
+        </div>
+        <p class="case-meta">
+          <strong>Cómo explorar este caso:</strong> Elige primero el <strong>tono/sector</strong> arriba y luego haz clic en cualquiera de los <strong>3 flujos</strong> para desplegar su árbol técnico, cambiar entre correos y probar la vista Desktop vs. Móvil.
+        </p>
+
+        <!-- Selector de Tono (3 botones) -->
+        <div class="sub-heading">1. Selecciona el tono / modelo de negocio</div>
+        <div class="tone-bar">
+          <button type="button" class="tone-btn active" data-tone="nomada" onclick="selectTone('nomada')">
+            <strong>Irreverente / Joven · Nómada Eyewear</strong>
+            <span>Gafas de sol · Incentivo: 10% OFF</span>
+          </button>
+          <button type="button" class="tone-btn" data-tone="bruma" onclick="selectTone('bruma')">
+            <strong>Minimalista / Premium · Bruma Tostadores</strong>
+            <span>Café de especialidad · Incentivo: Envío gratis</span>
+          </button>
+          <button type="button" class="tone-btn" data-tone="kinetix" onclick="selectTone('kinetix')">
+            <strong>Directo / Técnico · Kinetix Gear</strong>
+            <span>Equipamiento fitness · Incentivo: 10% OFF + Garantía</span>
+          </button>
+        </div>
+
+        <!-- 3 Columnas de Flujos -->
+        <div class="sub-heading">2. Despliega un flujo para revisar nodos y correos</div>
+        <div class="flow-cols">
+          <button type="button" class="flow-card-btn" data-flow="welcome" onclick="selectFlow('welcome')">
+            <div>
+              <span class="flow-num">Flujo 01 · Captación</span>
+              <h4>Welcome Series (Bienvenida)</h4>
+              <p>Trigger: Added to List / Subscribed · 3 correos progresivos con filtro de salida por compra.</p>
+            </div>
+            <span class="flow-toggle-label">Abrir árbol y correos ▾</span>
+          </button>
+
+          <button type="button" class="flow-card-btn" data-flow="abandoned" onclick="selectFlow('abandoned')">
+            <div>
+              <span class="flow-num">Flujo 02 · Recuperación</span>
+              <h4>Abandoned Checkout</h4>
+              <p>Trigger: Started Checkout (≠ Added to Cart) · 3 pasos: 1h, 24h y 48h con regla de margen.</p>
+            </div>
+            <span class="flow-toggle-label">Abrir árbol y correos ▾</span>
+          </button>
+
+          <button type="button" class="flow-card-btn" data-flow="postpurchase" onclick="selectFlow('postpurchase')">
+            <div>
+              <span class="flow-num">Flujo 03 · Fidelización</span>
+              <h4>Post-Compra con Split</h4>
+              <p>Trigger: Placed Order · Alivio +24h y bifurcación condicional según producto comprado.</p>
+            </div>
+            <span class="flow-toggle-label">Abrir árbol y correos ▾</span>
+          </button>
+        </div>
+
+        <!-- Panel Desplegable Dinámico -->
+        <div id="workspacePanel" class="workspace-panel">
+          <div class="workspace-topbar">
+            <div class="workspace-title-area">
+              <h4 id="wsTitle">Flujo</h4>
+              <p id="wsSubtitle">Tono activo</p>
+            </div>
+            <div class="device-switch" aria-label="Alternar vista de correo">
+              <button type="button" id="btnDesktop" class="device-btn active" onclick="setDevice('desktop')">💻 Vista Desktop</button>
+              <button type="button" id="btnMobile" class="device-btn" onclick="setDevice('mobile')">📱 Vista Móvil</button>
+            </div>
+          </div>
+
+          <div class="workspace-layout">
+            <!-- Árbol Técnico -->
+            <div id="wsTree" class="flow-tree"></div>
+
+            <!-- Selector de Correos + Render -->
+            <div>
+              <div id="wsEmailTabs" class="email-tabs"></div>
+              <div class="email-stage">
+                <div id="wsEmailMockup" class="email-mockup"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prueba estática real -->
+        <div class="sub-heading" style="margin-top: 28px;">3. Evidencia en Entorno Real (Tienda de Leo · WooCommerce + Omnisend)</div>
+        <div class="media-grid">
+          <div class="media-card" style="max-width: 460px;">
+            <img src="assets/campana-norte-optica.png" alt="Captura completa de campaña real enviada desde Omnisend conectado a WooCommerce" loading="lazy" onclick="openModal(this)">
+            <div class="media-caption">
+              <strong>Campaña Segmentada en Producción (Prueba Real)</strong>
+              Render recibido en bandeja tras conectar catálogo WooCommerce en USD, segmento <em>No Compradores</em>, código único automático y CTA único.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 3 -->
+      <article class="case-block">
+        <div class="case-header">
+          <div>
+            <span class="case-tag">Caso 03 · Analítica E-Commerce (Google Analytics 4)</span>
+            <h3>Auditoría de Datos y Embudo — Google Merchandise Store (Demo Oficial GA4)</h3>
+          </div>
+          <a href="assets/reporte-ga4.pdf" target="_blank" rel="noopener" class="btn btn-secondary">Descargar PDF GA4 ↗</a>
+        </div>
+        <p class="case-meta">
+          <strong>Enfoque:</strong> Lectura real de los últimos 28 días en la cuenta demo web de Google, detectando fugas de atribución, rendimiento por SKU y fricción móvil.
+        </p>
+        <ul class="findings-list">
+          <li><strong>Rentabilidad por canal y fuga UTM:</strong> <em>Organic Search</em> lideró ingresos ($161,170 USD / 36,391 sesiones), <em>Email</em> logró el mayor retorno por visita ($6.84/sesión), mientras <em>Unassigned</em> acumuló $127,948 USD sin atribución clara y <em>Paid Search</em> rindió bajo ($1.46/sesión).</li>
+          <li><strong>Fallo técnico en medición:</strong> Se detectaron 59,203 sesiones aterrizando en <code>(not set)</code> y $135,069 USD en ventas sin nombre de SKU (<code>items</code> mal registrado en el evento <code>purchase</code>).</li>
+          <li><strong>Brecha Mobile vs. Desktop:</strong> <em>Mobile</em> concentró el 58.9% de usuarios (63,333) pero generó solo el 3.6% de ingresos ($0.32/usuario), frente a <em>Desktop</em> con el 96.2% de las ventas ($534,724 USD / $12.33/usuario).</li>
+        </ul>
+
+        <div class="media-grid">
+          <div class="media-card" style="max-width: 680px;">
+            <img src="assets/reporte-ga4.png" alt="Tabla ejecutiva de auditoría analítica en GA4" loading="lazy" style="height: auto; max-height: 360px; object-fit: contain; background: #fff;" onclick="openModal(this)">
+            <div class="media-caption">
+              <strong>Reporte Ejecutivo en Google Sheets</strong>
+              Síntesis de hallazgos reales, diagnóstico técnico y acciones recomendadas.
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="stack">
+      <h2 class="section-title">Stack Técnico y Certificaciones</h2>
+      <p class="section-desc">
+        Herramientas operadas en entorno práctico y certificaciones oficiales verificables.
+      </p>
+      <div class="pills">
+        <span class="pill">Klaviyo</span>
+        <span class="pill">Omnisend</span>
+        <span class="pill">Brevo</span>
+        <span class="pill">WordPress &amp; WooCommerce</span>
+        <span class="pill">Google Analytics 4 (GA4)</span>
+        <span class="pill">Entregabilidad DNS (SPF / DKIM / DMARC)</span>
+        <span class="pill">Google Sheets</span>
+        <span class="pill">HTML5 / CSS3</span>
+        <span class="pill">GitHub Pages</span>
+        <a href="assets/certificado-klaviyo.pdf" target="_blank" rel="noopener" class="pill" style="border-color: #111111;">
+          Klaviyo Practitioner Certificate ↗
+        </a>
+        <a href="assets/certificado-google-activate.pdf" target="_blank" rel="noopener" class="pill" style="border-color: #111111;">
+          Google Actívate: Marketing Digital (40h) ↗
+        </a>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="contact-box">
+        <h2>¿Necesitas manos técnicas confiables para tu negocio o agencia?</h2>
+        <p>
+          Disponible para proyectos puntuales (auditoría CRO + arquitectura de flujos) o colaboración remota continua con equipos de habla hispana.
+        </p>
+        <div class="btn-group">
+          <a href="mailto:cubillasleonardo7@gmail.com?subject=Consulta%20desde%20tu%20Portafolio" class="btn btn-light">Enviar Email</a>
+          <a href="https://wa.me/5359374505?text=Hola%20Leonardo%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener" class="btn btn-outline-light">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Leonardo Cubillas Massana · Portafolio Técnico de Retención y Analítica</p>
+    </div>
+  </footer>
+
+  <div id="imgModal" class="modal" onclick="closeModal()">
+    <button class="modal-close" onclick="closeModal()">Cerrar ✕</button>
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <img id="modalImg" src="" alt="Vista ampliada">
+    </div>
+  </div>
+
+  <script src="datos.js"></script>
+  <script>
+    var state = {
+      tone: "nomada",
+      flow: null,
+      emailIndex: 0,
+      device: "desktop"
+    };
+
+    function selectTone(toneId) {
+      state.tone = toneId;
+      document.querySelectorAll(".tone-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-tone") === toneId);
+      });
+      if (state.flow) renderWorkspace();
+    }
+
+    function selectFlow(flowId) {
+      if (state.flow === flowId) {
+        state.flow = null;
+        document.getElementById("workspacePanel").classList.remove("open");
+        document.querySelectorAll(".flow-card-btn").forEach(function (b) {
+          b.classList.remove("active");
+          b.querySelector(".flow-toggle-label").textContent = "Abrir árbol y correos ▾";
+        });
+        return;
+      }
+
+      state.flow = flowId;
+      state.emailIndex = 0;
+
+      document.querySelectorAll(".flow-card-btn").forEach(function (b) {
+        var isTarget = b.getAttribute("data-flow") === flowId;
+        b.classList.toggle("active", isTarget);
+        b.querySelector(".flow-toggle-label").textContent = isTarget ? "Ocultar flujo ▴" : "Abrir árbol y correos ▾";
+      });
+
+      document.getElementById("workspacePanel").classList.add("open");
+      renderWorkspace();
+    }
+
+    function selectEmail(idx) {
+      state.emailIndex = idx;
+      renderEmailOnly();
+    }
+
+    function setDevice(mode) {
+      state.device = mode;
+      document.getElementById("btnDesktop").classList.toggle("active", mode === "desktop");
+      document.getElementById("btnMobile").classList.toggle("active", mode === "mobile");
+      document.getElementById("wsEmailMockup").classList.toggle("mobile-view", mode === "mobile");
+    }
+
+    function renderWorkspace() {
+      var toneData = window.PORTFOLIO_DATA.tones[state.tone];
+      var flowData = toneData.flows[state.flow];
+
+      var flowTitles = {
+        welcome: "Flujo 01 · Welcome Series",
+        abandoned: "Flujo 02 · Abandoned Checkout",
+        postpurchase: "Flujo 03 · Post-Compra con Conditional Split"
+      };
+
+      document.getElementById("wsTitle").textContent = flowTitles[state.flow] + " — " + toneData.brand;
+      document.getElementById("wsSubtitle").textContent = toneData.label + " · " + toneData.incentiveNote;
+
+      // Render Tree
+      var treeEl = document.getElementById("wsTree");
+      treeEl.innerHTML = '<div class="flow-tree-head">Árbol Técnico del Flujo</div>';
+
+      flowData.nodes.forEach(function (n, idx) {
+        if (n.type === "delay") {
+          var d = document.createElement("span");
+          d.className = "node-delay";
+          d.textContent = n.text;
+          treeEl.appendChild(d);
+        } else if (n.type === "branches") {
+          var br = document.createElement("div");
+          br.className = "split-branches";
+          br.innerHTML =
+            '<div><div class="branch-label">YES</div><div class="node"><strong>' + n.yesLabel + '</strong>' + n.yesText + '</div></div>' +
+            '<div><div class="branch-label">NO</div><div class="node"><strong>' + n.noLabel + '</strong>' + n.noText + '</div></div>';
+          treeEl.appendChild(br);
+        } else {
+          var box = document.createElement("div");
+          box.className = "node";
+          if (n.type === "trigger") box.className += " node-trigger";
+          if (n.type === "filter") box.className += " node-filter";
+          if (n.type === "split") box.className += " node-split";
+          box.innerHTML = "<strong>" + n.label + "</strong>" + n.text;
+          treeEl.appendChild(box);
+        }
+
+        if (idx < flowData.nodes.length - 1 && n.type !== "delay" && flowData.nodes[idx + 1].type !== "delay" && n.type !== "split") {
+          var arr = document.createElement("div");
+          arr.className = "arrow";
+          arr.textContent = "↓";
+          treeEl.appendChild(arr);
+        }
+      });
+
+      var ruleBox = document.createElement("div");
+      ruleBox.className = "tech-rule-box";
+      ruleBox.innerHTML = "<strong>Filtros y regla:</strong> " + flowData.filter + "<br><strong>Lógica:</strong> " + flowData.rule;
+      treeEl.appendChild(ruleBox);
+
+      renderEmailOnly();
+    }
+
+    function renderEmailOnly() {
+      var toneData = window.PORTFOLIO_DATA.tones[state.tone];
+      var flowData = toneData.flows[state.flow];
+
+      if (state.emailIndex >= flowData.emails.length) state.emailIndex = 0;
+
+      // Tabs
+      var tabsEl = document.getElementById("wsEmailTabs");
+      tabsEl.innerHTML = "";
+      flowData.emails.forEach(function (em, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "email-tab-btn" + (i === state.emailIndex ? " active" : "");
+        b.textContent = em.tab;
+        b.onclick = function () { selectEmail(i); };
+        tabsEl.appendChild(b);
+      });
+
+      // Email Render
+      var currentEmail = flowData.emails[state.emailIndex];
+      var mockupEl = document.getElementById("wsEmailMockup");
+      mockupEl.className = "email-mockup" + (state.device === "mobile" ? " mobile-view" : "");
+
+      var bodyHtml = "";
+      currentEmail.paragraphs.forEach(function (p) {
+        bodyHtml += "<p>" + escapeHtml(p) + "</p>";
+      });
+
+      if (currentEmail.bullets) {
+        bodyHtml += '<ul class="email-bullets">';
+        currentEmail.bullets.forEach(function (item) {
+          bodyHtml += "<li>" + escapeHtml(item) + "</li>";
+        });
+        bodyHtml += "</ul>";
+      }
+
+      if (currentEmail.showProduct) {
+        bodyHtml +=
+          '<div class="dynamic-product-box">' +
+            '<div><span class="dp-tag">' + escapeHtml(toneData.abandonedProduct.tag) + '</span>' +
+            '<strong>' + escapeHtml(toneData.abandonedProduct.name) + '</strong></div>' +
+            '<div class="dp-price">' + escapeHtml(toneData.abandonedProduct.price) + '</div>' +
+          '</div>';
+      }
+
+      if (currentEmail.afterParagraphs) {
+        currentEmail.afterParagraphs.forEach(function (p) {
+          bodyHtml += "<p>" + escapeHtml(p) + "</p>";
+        });
+      }
+
+      bodyHtml += '<div class="email-cta-wrap"><span class="email-cta-btn">' + escapeHtml(currentEmail.cta) + '</span></div>';
+
+      if (currentEmail.ps) {
+        bodyHtml += '<div class="email-ps">' + escapeHtml(currentEmail.ps) + '</div>';
+      }
+
+      mockupEl.innerHTML =
+        '<div class="email-meta">' +
+          '<div><strong>Asunto:</strong> ' + escapeHtml(currentEmail.subject) + '</div>' +
+          '<div><strong>Preview:</strong> ' + escapeHtml(currentEmail.preview) + '</div>' +
+        '</div>' +
+        '<div class="email-brand-bar">' + escapeHtml(toneData.brand) + '</div>' +
+        '<div class="email-body">' + bodyHtml + '</div>' +
+        '<div class="email-footer">¿No quieres recibir más correos? <u>Cancelar suscripción</u></div>';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openModal(img) {
+      document.getElementById("modalImg").src = img.src;
+      document.getElementById("modalImg").alt = img.alt;
+      document.getElementById("imgModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("imgModal").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeModal();
+    });
+  </script>
+
+</body>
+</html>
